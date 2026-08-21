@@ -1,0 +1,252 @@
+<!doctype html><html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Duyệt Landing Page — Enterprise Launch</title>
+<style>
+:root{--navy:#0B1A2B;--navy2:#13263c;--deep:#0d1f33;--orange:#FF6A1A;--cream:#F2ECE3;--line:#24384f;--mut:#93a4b8;--ok:#2e7d5b;--add:#1f6feb;--warn:#b8860b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:#fff;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 90px}
+header{padding:30px 0 18px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--orange);font-weight:800;letter-spacing:.12em;font-size:12px;text-transform:uppercase}
+h1{font-size:26px;line-height:1.25;margin:9px 0 10px;font-weight:800}
+.meta{color:var(--mut);font-size:14px}.meta b{color:#fff}
+.sum{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.pill{border-radius:20px;padding:5px 13px;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--deep)}
+.pill.add{border-color:var(--add);color:#7fb3ff}
+.pill.keep{border-color:var(--ok);color:#7fd6ae}
+.pill.cut{border-color:#8a3b2e;color:#ff9d8a}
+.pill.wait{border-color:var(--warn);color:#e8c766}
+
+/* HẠNG MỤC LỚN */
+.big{margin:26px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--navy2)}
+.bighead{display:flex;gap:12px;align-items:center;padding:15px 16px;cursor:pointer;user-select:none;background:var(--deep)}
+.bignum{flex:0 0 32px;height:32px;border-radius:8px;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+.bigt{flex:1;font-size:17px;font-weight:800;line-height:1.3}
+.bigt small{display:block;color:var(--mut);font-size:12.5px;font-weight:500;margin-top:2px}
+.arrow{color:var(--mut);font-size:13px;transition:.2s}
+.big.open .arrow{transform:rotate(90deg)}
+.bigbody{display:none;padding:4px 16px 16px}
+.big.open .bigbody{display:block}
+.bstat{font-size:12px;font-weight:800;border-radius:6px;padding:3px 9px;white-space:nowrap}
+.s-add{background:#12315e;color:#7fb3ff}.s-keep{background:#143a2a;color:#7fd6ae}
+.s-cut{background:#3d1a13;color:#ff9d8a}.s-wait{background:#3a2f10;color:#e8c766}.s-edit{background:#3a2415;color:#ffb27a}
+
+/* HẠNG MỤC NHỎ */
+.sm{border:1px solid var(--line);border-radius:11px;margin:10px 0;background:var(--deep)}
+.sm.done{border-color:var(--ok)}
+.smhead{display:flex;gap:10px;align-items:flex-start;padding:12px 13px}
+.smid{color:var(--mut);font-size:12.5px;font-weight:800;flex:0 0 34px;padding-top:2px}
+.smt{flex:1;font-weight:700;font-size:15px;line-height:1.35}
+.smbody{padding:0 13px 13px;font-size:14.5px}
+.why{color:var(--mut);font-size:13.5px;margin:6px 0 0;font-style:italic}
+.copy{background:#0a1929;border-left:3px solid var(--orange);border-radius:0 8px 8px 0;padding:10px 12px;margin:9px 0;color:var(--cream);font-size:14px}
+table{width:100%;border-collapse:collapse;margin:9px 0;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#0a1929;color:var(--orange);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+ul{margin:6px 0 6px 18px;padding:0}li{margin:4px 0}
+.acts{display:flex;gap:7px;padding:10px 13px;border-top:1px solid var(--line);flex-wrap:wrap;align-items:center}
+button{font:inherit;font-size:13px;font-weight:700;border-radius:8px;padding:7px 13px;border:1px solid var(--line);background:var(--navy2);color:#fff;cursor:pointer}
+button.ok[data-on="1"]{background:var(--ok);border-color:var(--ok)}
+button.ed[data-on="1"]{background:var(--orange);border-color:var(--orange)}
+.note{flex:1;min-width:180px;background:var(--navy2);border:1px solid var(--line);border-radius:8px;color:#fff;padding:7px 9px;font:inherit;font-size:13px}
+.editing{outline:2px dashed var(--orange);outline-offset:4px;border-radius:6px}
+.bar{position:sticky;top:0;z-index:9;background:rgba(11,26,43,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 0}
+.bar .wrap{padding:0 16px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.chip{font-size:13px;color:var(--mut)}.chip b{color:var(--orange)}
+.bar button{padding:6px 11px;font-size:12.5px}
+.saved{font-size:12px;color:var(--ok);opacity:0;transition:.3s}.saved.on{opacity:1}
+h2{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);margin:34px 0 4px;font-weight:800}
+.lead{color:var(--mut);margin:0 0 8px;font-size:14.5px}
+.warnbox{background:#3a2415;border:1px solid #7a4a1f;border-radius:11px;padding:13px 15px;font-size:14.5px;margin:14px 0}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+footer a{color:var(--orange)}
+@media(max-width:600px){h1{font-size:21px}.bigt{font-size:15.5px}.smt{font-size:14px}table{font-size:12.5px}th,td{padding:6px}}
+</style></head><body>
+
+<div class="bar"><div class="wrap">
+  <span class="chip">Đã duyệt <b id="cnt">0</b>/<span id="tot">0</span> hạng mục</span>
+  <button id="openAll">⇕ Mở/đóng tất cả</button>
+  <button id="editAll">✎ Sửa cả trang</button>
+  <button id="expBtn">📋 Sao chép</button>
+  <button id="resetAll">↺ Khôi phục</button>
+  <span class="saved" id="saved">đã lưu</span>
+</div></div>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Agent Boss Enterprise Launch</div>
+  <h1>Duyệt Landing Page — theo hạng mục</h1>
+  <div class="meta">Đối chiếu <b>đề xuất ChatGPT (56 mục)</b> × <b>landing đang chạy</b> · cập nhật <b>21/08/2026</b><br>
+  Trang thật: <a href="https://enterprise.agentboss.vn/" style="color:var(--orange)">enterprise.agentboss.vn</a></div>
+  <div class="sum">
+    <span class="pill add">➕ Thêm mới: 3 mục lớn</span>
+    <span class="pill keep">✓ Giữ nguyên: 7 mục lớn</span>
+    <span class="pill cut">✕ Bỏ: 11 mục nhỏ</span>
+    <span class="pill wait">⏳ Hoãn chờ chốt: 4 mục</span>
+  </div>
+</header>
+
+<div class="warnbox"><b>Cách duyệt:</b> bấm vào tên <b>hạng mục lớn</b> để mở ra xem các hạng mục nhỏ bên trong. Duyệt từng hạng mục nhỏ. Mục nào đã có sẵn trên trang và không đổi thì em đánh dấu <span class="bstat s-keep">GIỮ</span> — chị lướt nhanh qua được.</div>
+
+<h2>Trang sau khi chỉnh: 11 hạng mục lớn</h2>
+<p class="lead">Ba mục có dấu ➕ là phần landing đang thiếu. Còn lại giữ nguyên.</p>
+
+<div id="app"></div>
+
+<h2>Việc cần anh Đạt chốt trước khi lên trang</h2>
+<div class="big open"><div class="bigbody" style="padding-top:14px">
+<ol style="margin:0 0 0 18px"><li>Danh sách <b>đầu ra chính thức</b> doanh nghiệp nhận sau 14 ngày</li>
+<li><b>Chính sách dữ liệu</b> — dùng công cụ nào, dữ liệu doanh nghiệp xử lý ra sao</li>
+<li><b>Chi phí phần mềm</b> có nằm trong gói không</li>
+<li>Cho phép <b>nêu đích danh</b> tên học viên/công ty trong phần bằng chứng, hay giữ ẩn danh <i>(em đề xuất giữ ẩn danh)</i></li></ol>
+</div></div>
+
+<footer>Trang duyệt nội bộ · Agent Boss Enterprise Launch<br>
+Trạng thái duyệt, ghi chú và chỉnh sửa lưu trên trình duyệt của từng người.</footer>
+</div>
+
+<script>
+const DATA=[
+{n:1,t:"HERO",sub:"Phần đầu trang — định danh sản phẩm và tạo hành động",st:"edit",stt:"GIỮ + THÊM 1",items:[
+ {id:"1.1",t:"Eyebrow — AGENT BOSS ENTERPRISE LAUNCH",st:"keep",why:"Đã có trên trang, đúng."},
+ {id:"1.2",t:"Tiêu đề chính (H1)",st:"keep",why:"Landing đang dùng: “14 NGÀY thực hành và đồng bộ tư duy sử dụng AI Agent cho toàn bộ đội ngũ”. Giữ."},
+ {id:"1.3",t:"Câu mô tả dưới tiêu đề",st:"keep",why:"Đã có."},
+ {id:"1.4",t:"Nút CTA — Đặt lịch 30 phút tư vấn",st:"keep",why:"Đã có, kèm chọn ngày giờ."},
+ {id:"1.5",t:"➕ Dòng nhỏ dưới nút CTA",st:"add",why:"Gỡ đúng nỗi sợ khiến CEO ngần ngại bấm nút — sợ mình chưa đủ giỏi.",copy:"Cùng xác định đội ngũ, công việc và phạm vi nên bắt đầu trước. Không cần CEO đã là chuyên gia AI Agent."},
+ {id:"1.6",t:"Dải tin cậy dưới hero",st:"cut",why:"Trùng với phần “Vì sao cần” ngay bên dưới. Bỏ để hero gọn."}]},
+
+{n:2,t:"VÌ SAO DOANH NGHIỆP CẦN",sub:"Kích hoạt vấn đề — 4 ý đã có trên trang",st:"keep",stt:"GIỮ NGUYÊN",items:[
+ {id:"2.1",t:"CEO và đội ngũ cùng đồng hành",st:"keep",why:"Đã có."},
+ {id:"2.2",t:"Đồng bộ tư duy sử dụng AI",st:"keep",why:"Đã có."},
+ {id:"2.3",t:"Thực hành theo từng vị trí / phòng ban",st:"keep",why:"Đã có."},
+ {id:"2.4",t:"Đồng hành và hỗ trợ từ đội ngũ Agent Boss",st:"keep",why:"Đã có."},
+ {id:"2.5",t:"Khối Problem 4 mục của Sheet",st:"cut",why:"Sheet đề xuất thêm headline + body + 3 triệu chứng + hệ quả. Trùng hoàn toàn 4 ý trên. Bỏ."}]},
+
+{n:3,t:"➕ AI CÁ NHÂN KHÁC AI DOANH NGHIỆP",sub:"MỚI — khối quan trọng nhất đang thiếu",st:"add",stt:"THÊM MỚI",items:[
+ {id:"3.1",t:"Tiêu đề khối",st:"add",why:"Khách của mình là CEO ĐÃ thử AI. Họ cần biết vì sao trả 79 triệu thay vì tự mua tài khoản cho đội. Đây là khối bảo vệ mức giá.",copy:"AI cá nhân khác AI cho doanh nghiệp ở đâu?"},
+ {id:"3.2",t:"Bảng so sánh 6 dòng",st:"add",why:"Không cần chữ dài. Một bảng đối chiếu là đủ, quét mắt 10 giây hiểu ngay.",tbl:[["AI cá nhân","AI Agent cho doanh nghiệp"],["Giúp một người làm nhanh hơn","Tăng hiệu suất cả luồng công việc"],["Dùng khi có nhu cầu","Gắn vào công việc thường xuyên"],["Phụ thuộc người biết sử dụng","Có phương pháp chung cho đội ngũ"],["Một người làm việc với AI","Con người và Agent cùng phối hợp"],["Tối ưu từng đầu việc","Liên kết công việc giữa các phòng ban"],["Hiệu quả nằm ở cá nhân","Năng lực hình thành trong tổ chức"]]},
+ {id:"3.3",t:"Câu chốt dưới bảng",st:"add",why:"Nâng đích đến từ “biết dùng AI” lên “tổ chức lại công việc”.",copy:"Đích đến không phải cả công ty đều biết hỏi AI. Đích đến là doanh nghiệp biết tổ chức lại công việc giữa Con người + AI Agent."},
+ {id:"3.4",t:"Ví dụ theo vị trí",st:"add",why:"Sheet đề xuất làm 3 section riêng cho CEO / Sales-Marketing / HR-Ops-Finance. Quá dài — gộp thành MỘT dòng ví dụ ngắn đặt dưới bảng.",copy:"Ví dụ: CEO tổng hợp thông tin điều hành và phản biện kế hoạch · Sales chuẩn bị thông tin khách và phân nhóm cơ hội · Kế toán đối chiếu số liệu và dựng báo cáo · Hành chính bóc tách chứng từ."}]},
+
+{n:4,t:"HÀNH TRÌNH 14 NGÀY — 3 CHẶNG",sub:"Cơ chế chương trình — đã có trên trang",st:"keep",stt:"GIỮ NGUYÊN",items:[
+ {id:"4.1",t:"Chặng 1 · Chặng 2 · Chặng 3",st:"keep",why:"Landing đã trình bày đủ 3 chặng. Sheet đề xuất viết lại dài hơn — không cần."},
+ {id:"4.2",t:"Buổi kết Q&A",st:"keep",why:"Đã nằm trong chặng 3."}]},
+
+{n:5,t:"HUẤN LUYỆN VIÊN",sub:"Tạo độ tin — đã có trên trang",st:"edit",stt:"GIỮ + BỔ SUNG",items:[
+ {id:"5.1",t:"Giới thiệu Mai Xuân Đạt",st:"keep",why:"Đã có: HLV MBOs–OKRs, nhà sáng lập Agent Boss, tác giả 3 cuốn sách hơn 80.000 bản."},
+ {id:"5.2",t:"Bổ sung kinh nghiệm triển khai doanh nghiệp",st:"wait",why:"Sheet ghi [TBD] — cần anh Đạt cấp thông tin: số năm, số doanh nghiệp đã đồng hành, năng lực đào tạo người không rành công nghệ. Chưa có thì để nguyên phần hiện tại."}]},
+
+{n:6,t:"➕ MỘT VIỆC THẬT, MỘT KẾT QUẢ THẬT",sub:"MỚI — bằng chứng, đặt sau phần Huấn luyện viên",st:"add",stt:"THÊM MỚI",items:[
+ {id:"6.1",t:"Tiêu đề khối",st:"add",why:"Chương trình mới, chưa có doanh nghiệp nào hoàn thành → KHÔNG dựng mục case study. Chỉ trưng kết quả thực hành có thật.",copy:"Một việc thật. Một đầu ra thật. Một khoảng thời gian được rút ngắn rõ ràng."},
+ {id:"6.2",t:"Ba kết quả có số — ẩn danh",st:"add",why:"Ẩn danh theo vai trò + ngành. Nêu đích danh tên người/công ty phải xin phép trước.",list:["Kế toán một công ty dược — phân loại 7.056 khách hàng từ dữ liệu bán hàng 19 tháng: gần 2 tiếng → 14 phút","Hành chính một doanh nghiệp sản xuất — đọc và bóc tách chứng từ: 3–4 phút → 10–15 giây mỗi tờ","Sales leader một tập đoàn phân phối — Agent soạn 100 thư chào hàng riêng cho 100 khách, chỉ soạn nháp, không tự gửi khi chưa duyệt"]},
+ {id:"6.3",t:"Dòng ghi rõ nguồn",st:"add",why:"Bắt buộc — giữ độ tin và không để người đọc hiểu nhầm đây là kết quả của Enterprise Launch.",copy:"Kết quả thực hành từ học viên các chương trình Agent Boss. Enterprise Launch là chương trình mới ra mắt."},
+ {id:"6.4",t:"Bằng chứng nêu đích danh tên người + công ty",st:"cut",why:"Sheet đề xuất nêu đích danh. Trái quy ước bằng chứng của mình — phải xin phép trước. Dùng bản ẩn danh ở 6.2."}]},
+
+{n:7,t:"LỢI ÍCH GÓI DOANH NGHIỆP",sub:"4 ý đã có trên trang",st:"keep",stt:"GIỮ NGUYÊN",items:[
+ {id:"7.1",t:"Nâng cấp năng lực đội ngũ · Tạo workflow từ việc thật · Tối ưu nguồn lực · Có cơ sở đầu tư đúng",st:"keep",why:"Đã có đủ 4 ý."},
+ {id:"7.2",t:"Khối Outcome 4 mục của Sheet",st:"cut",why:"Sheet đề xuất thêm Outcome cho CEO / đội ngũ / doanh nghiệp. Trùng 4 ý trên. Bỏ."},
+ {id:"7.3",t:"Khối Deliverables — danh sách đầu ra",st:"wait",why:"Sheet ghi “cần Product chốt”. In lên trang trước khi chốt là hứa thứ chưa chắc giao được. Hoãn tới khi anh Đạt xác nhận."}]},
+
+{n:8,t:"➕ PHÙ HỢP / CHƯA PHÙ HỢP VỚI AI",sub:"MỚI — đặt ngay trước bảng giá",st:"add",stt:"THÊM MỚI",items:[
+ {id:"8.1",t:"Tiêu đề khối",st:"add",why:"Với gói 79–139 triệu, dám nói ai CHƯA nên tham gia vừa tăng độ tin vừa lọc lead rác trước khi vào cuộc gọi tư vấn.",copy:"Chương trình phù hợp khi doanh nghiệp…"},
+ {id:"8.2",t:"Cột PHÙ HỢP",st:"add",why:"Bốn điều kiện rõ ràng, khách tự đối chiếu.",list:["CEO trực tiếp tham gia, không cử người đi thay","Có tối thiểu 15 nhân sự cùng cam kết (hoặc toàn công ty nếu quy mô nhỏ hơn)","Có công việc thật để đội ngũ thực hành","Muốn cả đội cùng bắt đầu, không chỉ vài người"]},
+ {id:"8.3",t:"Cột CHƯA PHÙ HỢP",st:"add",why:"Quan trọng không kém cột trên. Câu cuối loại đúng nhóm CEO đã tự dựng được Agent — nhóm này chỉ cần mua thêm tài khoản.",list:["Chỉ cần một buổi chia sẻ truyền cảm hứng","Đội ngũ không dành được thời gian thực hành trong 14 ngày","Kỳ vọng tự động hóa toàn bộ doanh nghiệp sau 14 ngày","CEO đã tự dựng được Agent và chỉ cần thêm tài khoản cho đội"]}]},
+
+{n:9,t:"BẢNG GIÁ 3 GÓI",sub:"Đã có đầy đủ trên trang",st:"keep",stt:"GIỮ NGUYÊN",items:[
+ {id:"9.1",t:"Launch 15 — 79tr · Launch 30 — 109tr · Launch 50 — 139tr",st:"keep",why:"Landing đã có bảng so sánh đầy đủ: số tài khoản, số buổi Zoom, Frontier Club, báo cáo kết quả. Sheet còn ghi [TBD: giá] — landing đang tốt hơn đề xuất."}]},
+
+{n:10,t:"FAQ",sub:"Rút từ 8 câu xuống 3 câu",st:"edit",stt:"RÚT GỌN",items:[
+ {id:"10.1",t:"CEO chưa từng thực hành AI Agent có tham gia được không?",st:"add",why:"Câu hỏi số 1 trong đầu CEO. Có câu trả lời thật.",copy:"Có. CEO không cần biết code hoặc đã là chuyên gia. Chương trình được thiết kế để CEO tham gia với vai trò người cùng bắt đầu và người bảo trợ, không phải người đứng lớp."},
+ {id:"10.2",t:"Nhân sự không rành công nghệ có theo được không?",st:"add",why:"Rào cản lớn thứ hai. Có bằng chứng thật để trả lời.",copy:"Được. Chương trình bắt đầu từ số 0 và thực hành trên chính chuyên môn của từng vị trí, không yêu cầu kiến thức lập trình."},
+ {id:"10.3",t:"Sau 14 ngày doanh nghiệp có tự động hóa xong không?",st:"add",why:"Câu trả lời TRUNG THỰC này tạo tin hơn mọi lời hứa. Quản đúng kỳ vọng ngay từ trang bán.",copy:"Không. 14 ngày là giai đoạn đồng bộ và thực hành đầu tiên. Doanh nghiệp có điểm xuất phát chung và những Agent đầu tiên để tiếp tục phát triển sau chương trình."},
+ {id:"10.4",t:"5 câu FAQ còn lại trong Sheet",st:"cut",why:"Cách đo hiệu quả · chính sách dữ liệu · doanh nghiệp dưới 15 người · mức CEO tham gia · chi phí phần mềm — đều đang [TBD]. Bỏ khỏi đợt này, bổ sung khi có câu trả lời thật."}]},
+
+{n:11,t:"FORM + ĐẶT LỊCH",sub:"Đã có — thêm 3 trường để sales đỡ hỏi lại",st:"edit",stt:"GIỮ + THÊM 3 TRƯỜNG",items:[
+ {id:"11.1",t:"Các trường hiện có",st:"keep",why:"Tên công ty · người liên hệ · chức vụ · điện thoại · email · chọn gói. Đã có, giữ."},
+ {id:"11.2",t:"➕ Quy mô nhân sự",st:"add",why:"Biết ngay khách thuộc gói nào trước khi gọi."},
+ {id:"11.3",t:"➕ Mức độ đã ứng dụng AI",st:"add",why:"Ba lựa chọn: chưa bắt đầu / vài người tự dùng / đã có người dùng thường xuyên. Sales vào cuộc gọi biết khách ở đâu, không phải hỏi lại từ đầu."},
+ {id:"11.4",t:"➕ Phòng ban muốn bắt đầu trước",st:"add",why:"Giúp buổi tư vấn đi thẳng vào việc."},
+ {id:"11.5",t:"Nội dung đồng ý xử lý dữ liệu",st:"wait",why:"Sheet ghi [TBD]. Cần chốt chính sách trước khi thêm."}]},
+
+{n:12,t:"SEO — TIÊU ĐỀ & MÔ TẢ",sub:"Việc kỹ thuật, 10 phút, ảnh hưởng lâu dài",st:"add",stt:"NÊN LÀM",items:[
+ {id:"12.1",t:"Thẻ tiêu đề trang",st:"add",why:"Hiện chưa tối ưu cho tìm kiếm.",copy:"AI Agent cho doanh nghiệp | Agent Boss Enterprise Launch"},
+ {id:"12.2",t:"Thẻ mô tả trang",st:"add",why:"Hiện lên kết quả tìm kiếm và khi chia sẻ link.",copy:"Chương trình 14 ngày giúp CEO và đội ngũ hiểu đúng, thực hành AI Agent trên công việc thật và đặt nền móng cho mô hình vận hành Con người + AI Agent."}]}
+];
+const LB={add:["s-add","➕ THÊM"],keep:["s-keep","✓ GIỮ"],cut:["s-cut","✕ BỎ"],wait:["s-wait","⏳ CHỜ CHỐT"],edit:["s-edit","✎ SỬA"]};
+const K='el-landing-v1';
+const S=JSON.parse(localStorage.getItem(K)||'{}');
+let tm=null;
+function flash(){const e=document.getElementById('saved');e.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>e.classList.remove('on'),1100);}
+function save(){localStorage.setItem(K,JSON.stringify(S));flash();}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+
+let html='',total=0;
+DATA.forEach(g=>{
+  html+=`<div class="big" id="g${g.n}"><div class="bighead" data-g="${g.n}">
+    <div class="bignum">${g.n}</div>
+    <div class="bigt">${g.t}<small>${g.sub}</small></div>
+    <span class="bstat ${LB[g.st][0]}">${g.stt}</span><span class="arrow">▶</span></div><div class="bigbody">`;
+  g.items.forEach(it=>{
+    total++;
+    let inner='';
+    if(it.copy) inner+=`<div class="copy">${esc(it.copy)}</div>`;
+    if(it.list) inner+='<ul>'+it.list.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
+    if(it.tbl){inner+='<table>';it.tbl.forEach((r,i)=>{inner+='<tr>'+r.map(c=>i===0?`<th>${esc(c)}</th>`:`<td>${esc(c)}</td>`).join('')+'</tr>';});inner+='</table>';}
+    inner+=`<div class="why">${esc(it.why)}</div>`;
+    html+=`<div class="sm" data-id="${it.id}"><div class="smhead"><div class="smid">${it.id}</div>
+      <div class="smt">${it.t}</div><span class="bstat ${LB[it.st][0]}">${LB[it.st][1]}</span></div>
+      <div class="smbody">${inner}</div>
+      <div class="acts"><button class="ok" data-id="${it.id}">✓ Duyệt</button>
+      <button class="ed" data-id="${it.id}">✎ Sửa</button>
+      <input class="note" data-id="${it.id}" placeholder="Ghi chú…"></div></div>`;
+  });
+  html+='</div></div>';
+});
+document.getElementById('app').innerHTML=html;
+document.getElementById('tot').textContent=total;
+
+document.querySelectorAll('.bighead').forEach(h=>h.onclick=()=>h.parentElement.classList.toggle('open'));
+function paint(){
+  let n=0;
+  document.querySelectorAll('button.ok').forEach(b=>{
+    const on=(S[b.dataset.id]||{}).st==='ok';b.dataset.on=on?'1':'0';if(on)n++;
+    b.closest('.sm').classList.toggle('done',on);});
+  document.querySelectorAll('input.note').forEach(x=>{const d=S[x.dataset.id]||{};if(d.note!==undefined&&x.value!==d.note)x.value=d.note;});
+  document.getElementById('cnt').textContent=n;
+}
+function restore(){document.querySelectorAll('.sm').forEach(sm=>{const d=S[sm.dataset.id]||{};if(d.body)sm.querySelector('.smbody').innerHTML=d.body;});}
+function setEdit(sm,on){
+  const id=sm.dataset.id,b=sm.querySelector('button.ed'),el=sm.querySelector('.smbody');
+  b.dataset.on=on?'1':'0';b.textContent=on?'✓ Xong':'✎ Sửa';
+  el.contentEditable=on?'true':'false';el.classList.toggle('editing',on);
+  if(on&&!el.dataset.bound){el.dataset.bound='1';
+    el.addEventListener('input',()=>{S[id]=Object.assign({},S[id],{body:el.innerHTML});save();});}
+}
+document.querySelectorAll('button.ed').forEach(b=>b.onclick=()=>{
+  const sm=b.closest('.sm');setEdit(sm,b.dataset.on!=='1');});
+document.querySelectorAll('button.ok').forEach(b=>b.onclick=()=>{
+  const id=b.dataset.id;S[id]=Object.assign({},S[id],{st:(S[id]||{}).st==='ok'?null:'ok'});save();paint();});
+document.querySelectorAll('input.note').forEach(x=>x.oninput=()=>{
+  S[x.dataset.id]=Object.assign({},S[x.dataset.id],{note:x.value});save();});
+
+document.getElementById('openAll').onclick=function(){
+  const on=this.dataset.on!=='1';this.dataset.on=on?'1':'0';
+  document.querySelectorAll('#app .big').forEach(g=>g.classList.toggle('open',on));};
+document.getElementById('editAll').onclick=function(){
+  const on=this.dataset.on!=='1';this.dataset.on=on?'1':'0';
+  this.textContent=on?'✓ Xong sửa':'✎ Sửa cả trang';
+  document.querySelectorAll('#app .big').forEach(g=>g.classList.add('open'));
+  document.querySelectorAll('.sm').forEach(sm=>setEdit(sm,on));};
+document.getElementById('resetAll').onclick=()=>{
+  if(confirm('Khôi phục toàn bộ? Mọi đánh dấu, ghi chú và chỉnh sửa sẽ mất.')){localStorage.removeItem(K);location.reload();}};
+document.getElementById('expBtn').onclick=()=>{
+  let o='DUYỆT LANDING PAGE — '+new Date().toLocaleString('vi-VN')+'\n\n';
+  DATA.forEach(g=>{o+=`═══ ${g.n}. ${g.t} [${g.stt}] ═══\n`;
+    g.items.forEach(it=>{const d=S[it.id]||{};
+      o+=`  ${it.id} ${LB[it.st][1]} ${it.t}${d.st==='ok'?'  ✅ ĐÃ DUYỆT':''}\n`;
+      if(d.note)o+=`     📝 ${d.note}\n`;});o+='\n';});
+  navigator.clipboard.writeText(o).then(()=>alert('Đã sao chép kết quả duyệt.\n\nDán vào chat gửi Resolve.'),
+    ()=>{const w=window.open('');w.document.write('<pre>'+o.replace(/</g,'&lt;')+'</pre>');});};
+restore();paint();
+document.querySelector('#g3')?.classList.add('open');
+</script></body></html>

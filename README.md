@@ -1,16 +1,8 @@
-# Agent Boss Enterprise Launch — trang duyệt nội dung
+# Agent Boss Enterprise Launch — trang duyệt
 
-Trang duyệt định vị và 5 nội dung đầu tiên cho chiến dịch **Agent Boss Enterprise Launch**.
+- **[Duyệt 5 bài content](https://vukimthuy90-cmd.github.io/enterprise-launch-draft/duyet-content/)** — insight, key message, tuyến 5 bài
+- **[Duyệt Landing Page](https://vukimthuy90-cmd.github.io/enterprise-launch-draft/duyet-landing/)** — 12 hạng mục lớn, 40 hạng mục nhỏ
 
-👉 **Xem trang:** https://vukimthuy90-cmd.github.io/enterprise-launch-draft/duyet-content/
-
-## Nội dung
-- Định vị trung tâm, Customer Insight, Key Message, Key Content
-- Bốn trụ giá trị · nỗi đau trung tâm · câu chốt kiểm duyệt
-- 5 nội dung đầu tiên: vai trò, hook, nội dung chính, format, CTA
-- Thứ tự triển khai
-
-## Duyệt
-Mỗi bài có nút **Duyệt** / **Cần sửa** và ô ghi chú. Trạng thái lưu trên trình duyệt của từng người.
+Mỗi hạng mục có nút Duyệt / Sửa trực tiếp / ghi chú. Trạng thái lưu trên trình duyệt từng người.
 
 Sản phẩm: https://enterprise.agentboss.vn/
