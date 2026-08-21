@@ -49,6 +49,16 @@ button.no[data-on="1"]{background:#8a3b2e;border-color:#8a3b2e}
 a.jump{color:var(--cream);text-decoration:none;font-size:13px;border:1px solid var(--line);border-radius:20px;padding:4px 10px}
 footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
 footer a{color:var(--orange)}
+.editing{outline:2px dashed var(--orange);outline-offset:6px;border-radius:8px;background:#0f2237}
+.editing:focus{outline-color:#ffa76a}
+.post.edit .pbody,.post.edit .ptitle{background:#0f2237}
+button.ed[data-on="1"]{background:var(--orange);border-color:var(--orange)}
+.hint{font-size:12px;color:var(--orange);padding:0 18px 10px;display:none}
+.post.edit .hint{display:block}
+.tools{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-left:auto}
+.tools button{padding:6px 12px;font-size:13px}
+.saved{font-size:12px;color:var(--ok);opacity:0;transition:.3s}
+.saved.on{opacity:1}
 @media(max-width:600px){h1{font-size:22px}.big{font-size:17px}.ptitle{font-size:16px}.hook{font-size:15px}table{font-size:13px}th,td{padding:7px}}
 </style></head><body>
 
@@ -57,6 +67,12 @@ footer a{color:var(--orange)}
   <a class="jump" href="#dinh-vi">Insight</a>
   <a class="jump" href="#b1">1</a><a class="jump" href="#b2">2</a><a class="jump" href="#b3">3</a>
   <a class="jump" href="#b4">4</a><a class="jump" href="#b5">5</a>
+  <span class="tools">
+    <button id="editAll">✎ Sửa cả trang</button>
+    <button id="expBtn">📋 Sao chép bản đã sửa</button>
+    <button id="resetAll">↺ Khôi phục gốc</button>
+    <span class="saved" id="saved">đã lưu</span>
+  </span>
 </div></div>
 
 <div class="wrap">
@@ -110,7 +126,7 @@ footer a{color:var(--orange)}
 <li>Có chuyên gia dẫn dắt trong giai đoạn đầu</li><li>Tạo nền móng để tiếp tục triển khai sau chương trình</li></ul></div>
 
 <div class="cta"><b>Câu kết:</b> CEO không thiếu quyết tâm ứng dụng AI Agent. Điều doanh nghiệp cần là một phương pháp để kéo cả đội ngũ cùng bắt đầu.</div></div>
-<div class="acts"><button class="ok" data-id="1">✓ Duyệt</button><button class="no" data-id="1">✎ Cần sửa</button><textarea class="note" data-id="1" placeholder="Ghi chú…"></textarea></div></div>
+<div class="hint">Đang ở chế độ sửa — bấm vào bất kỳ dòng nào để sửa. Nội dung tự lưu.</div><div class="acts"><button class="ok" data-id="1">✓ Duyệt</button><button class="ed" data-id="1">✎ Sửa bài này</button><textarea class="note" data-id="1" placeholder="Ghi chú thêm (không bắt buộc)…"></textarea></div></div>
 
 <!-- BÀI 2 -->
 <div class="post" id="b2"><div class="phead"><div class="num">2</div><div><div class="ptitle">AI cá nhân khác AI cho doanh nghiệp ở đâu?<div class="role">Nhận thức cần tạo: AI cá nhân hoàn toàn khác với năng lực AI của doanh nghiệp</div></div></div></div>
@@ -137,7 +153,7 @@ footer a{color:var(--orange)}
 <ol class="q"><li>Cả đội ngũ cùng hiểu đúng</li><li>Mỗi nhân sự làm chủ AI Agent cho công việc của mình</li><li>Các Agent và vị trí được kết nối thành luồng phối hợp liên phòng ban</li></ol></div>
 
 <div class="cta"><b>Câu kết:</b> Đích đến không phải cả công ty đều biết hỏi AI. Đích đến là doanh nghiệp biết tổ chức lại công việc giữa Con người + AI Agent.</div></div>
-<div class="acts"><button class="ok" data-id="2">✓ Duyệt</button><button class="no" data-id="2">✎ Cần sửa</button><textarea class="note" data-id="2" placeholder="Ghi chú…"></textarea></div></div>
+<div class="hint">Đang ở chế độ sửa — bấm vào bất kỳ dòng nào để sửa. Nội dung tự lưu.</div><div class="acts"><button class="ok" data-id="2">✓ Duyệt</button><button class="ed" data-id="2">✎ Sửa bài này</button><textarea class="note" data-id="2" placeholder="Ghi chú thêm (không bắt buộc)…"></textarea></div></div>
 
 <!-- BÀI 3 -->
 <div class="post" id="b3"><div class="phead"><div class="num">3</div><div><div class="ptitle">Vì sao CEO cần chuyên gia dẫn dắt giai đoạn đầu?<div class="role">Nhận thức cần tạo: tôi cần chuyên gia dẫn dắt để tránh thử sai và triển khai rời rạc</div></div></div></div>
@@ -165,7 +181,7 @@ footer a{color:var(--orange)}
 <li>Tạo phương pháp để doanh nghiệp tiếp tục phát triển sau chương trình</li></ul></div>
 
 <div class="cta"><b>Câu kết:</b> CEO vẫn là người dẫn dắt sự thay đổi. Chuyên gia cung cấp bản đồ, phương pháp và sự đồng hành để doanh nghiệp không phải tự dò đường.</div></div>
-<div class="acts"><button class="ok" data-id="3">✓ Duyệt</button><button class="no" data-id="3">✎ Cần sửa</button><textarea class="note" data-id="3" placeholder="Ghi chú…"></textarea></div></div>
+<div class="hint">Đang ở chế độ sửa — bấm vào bất kỳ dòng nào để sửa. Nội dung tự lưu.</div><div class="acts"><button class="ok" data-id="3">✓ Duyệt</button><button class="ed" data-id="3">✎ Sửa bài này</button><textarea class="note" data-id="3" placeholder="Ghi chú thêm (không bắt buộc)…"></textarea></div></div>
 
 <!-- BÀI 4 -->
 <div class="post" id="b4"><div class="phead"><div class="num">4</div><div><div class="ptitle">Một Agent giúp một người. Một luồng Human + Agent giúp cả hệ thống<div class="role">Nhận thức cần tạo: đích đến là hệ thống Human + Agent phối hợp liên phòng ban</div></div></div></div>
@@ -195,7 +211,7 @@ footer a{color:var(--orange)}
 <li>Dữ liệu và quy trình ngày càng phân mảnh</li><li>Khi muốn kết nối, doanh nghiệp phải làm lại từ đầu</li></ul></div>
 
 <div class="cta"><b>Câu kết:</b> Doanh nghiệp nên bắt đầu sớm không phải để chạy theo AI, mà để ngay từ đầu hình thành đúng cách phối hợp giữa Con người + AI Agent.</div></div>
-<div class="acts"><button class="ok" data-id="4">✓ Duyệt</button><button class="no" data-id="4">✎ Cần sửa</button><textarea class="note" data-id="4" placeholder="Ghi chú…"></textarea></div></div>
+<div class="hint">Đang ở chế độ sửa — bấm vào bất kỳ dòng nào để sửa. Nội dung tự lưu.</div><div class="acts"><button class="ok" data-id="4">✓ Duyệt</button><button class="ed" data-id="4">✎ Sửa bài này</button><textarea class="note" data-id="4" placeholder="Ghi chú thêm (không bắt buộc)…"></textarea></div></div>
 
 <!-- BÀI 5 -->
 <div class="post" id="b5"><div class="phead"><div class="num">5</div><div><div class="ptitle">Sau Enterprise Launch, doanh nghiệp hình thành năng lực gì?<div class="role">Nhận thức cần tạo: chương trình tạo ra năng lực gì cho CEO, đội ngũ và doanh nghiệp · <b style="color:var(--orange)">bài chuyển đổi</b></div></div></div></div>
@@ -224,7 +240,7 @@ footer a{color:var(--orange)}
 <div class="quote">Agent Boss Enterprise Launch không phải khóa học AI đại trà. Đây là chương trình khởi động giúp CEO và đội ngũ đặt nền móng cho mô hình vận hành Con người + AI Agent.</div></div>
 
 <div class="cta"><b>CTA:</b> 14 NGÀY thống nhất tư duy, cùng đội ngũ thực hành AI Agent.<br>Đặt lịch 30 phút tư vấn để xác định phạm vi triển khai phù hợp cho doanh nghiệp.</div></div>
-<div class="acts"><button class="ok" data-id="5">✓ Duyệt</button><button class="no" data-id="5">✎ Cần sửa</button><textarea class="note" data-id="5" placeholder="Ghi chú…"></textarea></div></div>
+<div class="hint">Đang ở chế độ sửa — bấm vào bất kỳ dòng nào để sửa. Nội dung tự lưu.</div><div class="acts"><button class="ok" data-id="5">✓ Duyệt</button><button class="ed" data-id="5">✎ Sửa bài này</button><textarea class="note" data-id="5" placeholder="Ghi chú thêm (không bắt buộc)…"></textarea></div></div>
 
 <h2>Logic của toàn tuyến</h2>
 <div class="card"><table><tr><th>Bài</th><th>Nhận thức cần tạo</th></tr>
@@ -242,22 +258,111 @@ Trạng thái duyệt và ghi chú lưu trên trình duyệt của từng ngư�
 </div>
 
 <script>
-const K='el-duyet-v2';
+const K='el-duyet-v3';
 const S=JSON.parse(localStorage.getItem(K)||'{}');
+const posts=[...document.querySelectorAll('.post')];
+const ORI={};                                   // bản gốc để khôi phục
+posts.forEach(p=>{const id=p.querySelector('button.ok').dataset.id;
+  ORI[id]={body:p.querySelector('.pbody').innerHTML,title:p.querySelector('.ptitle').innerHTML};});
+
+let t=null;
+function flash(){const e=document.getElementById('saved');e.classList.add('on');clearTimeout(t);t=setTimeout(()=>e.classList.remove('on'),1200);}
+function save(){localStorage.setItem(K,JSON.stringify(S));flash();}
+
+function restoreEdits(){
+  posts.forEach(p=>{
+    const id=p.querySelector('button.ok').dataset.id, d=S[id]||{};
+    if(d.body) p.querySelector('.pbody').innerHTML=d.body;
+    if(d.title) p.querySelector('.ptitle').innerHTML=d.title;
+  });
+}
 function paint(){
   let n=0;
   document.querySelectorAll('button.ok').forEach(b=>{
-    const id=b.dataset.id,on=S[id]&&S[id].st==='ok';
+    const id=b.dataset.id,on=(S[id]||{}).st==='ok';
     b.dataset.on=on?'1':'0'; if(on)n++;
     b.closest('.post').classList.toggle('done',on);
   });
-  document.querySelectorAll('button.no').forEach(b=>{b.dataset.on=(S[b.dataset.id]&&S[b.dataset.id].st==='no')?'1':'0';});
-  document.querySelectorAll('textarea.note').forEach(t=>{if(S[t.dataset.id]&&S[t.dataset.id].note!==undefined)t.value=S[t.dataset.id].note;});
+  document.querySelectorAll('textarea.note').forEach(x=>{
+    const d=S[x.dataset.id]||{}; if(d.note!==undefined&&x.value!==d.note)x.value=d.note;});
   document.getElementById('cnt').textContent=n;
 }
-function set(id,st){S[id]=Object.assign({},S[id],{st:(S[id]&&S[id].st===st)?null:st});localStorage.setItem(K,JSON.stringify(S));paint();}
-document.querySelectorAll('button.ok').forEach(b=>b.onclick=()=>set(b.dataset.id,'ok'));
-document.querySelectorAll('button.no').forEach(b=>b.onclick=()=>set(b.dataset.id,'no'));
-document.querySelectorAll('textarea.note').forEach(t=>t.oninput=()=>{S[t.dataset.id]=Object.assign({},S[t.dataset.id],{note:t.value});localStorage.setItem(K,JSON.stringify(S));});
-paint();
+function setEdit(post,on){
+  const id=post.querySelector('button.ok').dataset.id;
+  post.classList.toggle('edit',on);
+  const btn=post.querySelector('button.ed');
+  btn.dataset.on=on?'1':'0';
+  btn.textContent=on?'✓ Xong sửa':'✎ Sửa bài này';
+  [post.querySelector('.pbody'),post.querySelector('.ptitle')].forEach(el=>{
+    el.contentEditable=on?'true':'false';
+    el.classList.toggle('editing',on);
+    if(on&&!el.dataset.bound){
+      el.dataset.bound='1';
+      el.addEventListener('input',()=>{
+        S[id]=Object.assign({},S[id],{
+          body:post.querySelector('.pbody').innerHTML,
+          title:post.querySelector('.ptitle').innerHTML});
+        save();
+      });
+    }
+  });
+}
+document.querySelectorAll('button.ed').forEach(b=>b.onclick=()=>{
+  const p=b.closest('.post'); setEdit(p,!p.classList.contains('edit'));
+});
+document.querySelectorAll('button.ok').forEach(b=>b.onclick=()=>{
+  const id=b.dataset.id;
+  S[id]=Object.assign({},S[id],{st:(S[id]||{}).st==='ok'?null:'ok'});
+  save();paint();
+});
+document.querySelectorAll('textarea.note').forEach(x=>x.oninput=()=>{
+  S[x.dataset.id]=Object.assign({},S[x.dataset.id],{note:x.value});save();});
+
+document.getElementById('editAll').onclick=function(){
+  const on=this.dataset.on!=='1';
+  this.dataset.on=on?'1':'0';
+  this.textContent=on?'✓ Xong sửa cả trang':'✎ Sửa cả trang';
+  posts.forEach(p=>setEdit(p,on));
+  // các khối ngoài bài (insight, key message, bảng logic) cũng sửa được
+  document.querySelectorAll('.card,.sub').forEach(el=>{
+    el.contentEditable=on?'true':'false'; el.classList.toggle('editing',on);
+    if(on&&!el.dataset.bound){el.dataset.bound='1';
+      el.addEventListener('input',()=>{
+        S._blocks=S._blocks||{};
+        S._blocks[[...document.querySelectorAll('.card,.sub')].indexOf(el)]=el.innerHTML;
+        save();});}
+  });
+};
+document.getElementById('resetAll').onclick=()=>{
+  if(!confirm('Khôi phục toàn bộ về bản gốc? Mọi chỉnh sửa và ghi chú sẽ mất.'))return;
+  localStorage.removeItem(K);location.reload();
+};
+document.getElementById('expBtn').onclick=()=>{
+  let out='BẢN ĐÃ SỬA — '+new Date().toLocaleString('vi-VN')+'
+
+';
+  posts.forEach(p=>{
+    const id=p.querySelector('button.ok').dataset.id,d=S[id]||{};
+    out+='═══ BÀI '+id+(d.st==='ok'?' [ĐÃ DUYỆT]':'')+' ═══
+';
+    out+=p.querySelector('.ptitle').innerText.trim()+'
+
+';
+    out+=p.querySelector('.pbody').innerText.trim()+'
+';
+    if(d.note)out+='
+📝 GHI CHÚ: '+d.note+'
+';
+    out+='
+';
+  });
+  navigator.clipboard.writeText(out).then(()=>alert('Đã sao chép toàn bộ nội dung (kèm chỉnh sửa và ghi chú).
+
+Dán vào chat gửi Resolve để cập nhật lên trang chung.'),
+    ()=>{const w=window.open('');w.document.write('<pre>'+out.replace(/</g,'&lt;')+'</pre>');});
+};
+// khôi phục các khối ngoài bài
+if(S._blocks){const els=[...document.querySelectorAll('.card,.sub')];
+  Object.entries(S._blocks).forEach(([i,h])=>{if(els[i])els[i].innerHTML=h;});}
+restoreEdits();paint();
 </script></body></html>
