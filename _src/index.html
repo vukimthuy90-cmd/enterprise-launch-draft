@@ -2,203 +2,262 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Duyệt content — Agent Boss Enterprise Launch</title>
 <style>
-:root{--navy:#0B1A2B;--navy2:#13263c;--orange:#FF6A1A;--cream:#F2ECE3;--line:#24384f;--mut:#93a4b8}
+:root{--navy:#0B1A2B;--navy2:#13263c;--deep:#0d1f33;--orange:#FF6A1A;--cream:#F2ECE3;--line:#24384f;--mut:#93a4b8;--ok:#2e7d5b}
 *{box-sizing:border-box}
 body{margin:0;background:var(--navy);color:#fff;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
-.wrap{max-width:860px;margin:0 auto;padding:0 18px 80px}
-header{padding:34px 0 20px;border-bottom:1px solid var(--line)}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px 90px}
+header{padding:32px 0 20px;border-bottom:1px solid var(--line)}
 .eyebrow{color:var(--orange);font-weight:800;letter-spacing:.12em;font-size:12px;text-transform:uppercase}
 h1{font-size:27px;line-height:1.25;margin:10px 0 12px;font-weight:800}
-.meta{color:var(--mut);font-size:14px}
-.meta b{color:#fff;font-weight:600}
-h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);margin:40px 0 14px;font-weight:800}
+.meta{color:var(--mut);font-size:14px}.meta b{color:#fff;font-weight:600}
+h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);margin:42px 0 6px;font-weight:800}
+.sub{color:var(--mut);margin:0 0 14px;font-size:15px}
 .card{background:var(--navy2);border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0}
 .card.core{border-left:3px solid var(--orange)}
-.lbl{color:var(--mut);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin-bottom:6px}
+.lbl{color:var(--mut);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin-bottom:7px}
 .big{font-size:19px;font-weight:700;line-height:1.45}
-.quote{border-left:3px solid var(--orange);padding:2px 0 2px 15px;margin:12px 0;color:var(--cream);font-style:italic}
+.quote{border-left:3px solid var(--orange);padding:3px 0 3px 15px;margin:12px 0;color:var(--cream);font-style:italic}
+ol.q{counter-reset:q;list-style:none;margin:8px 0 0;padding:0}
+ol.q li{counter-increment:q;position:relative;padding-left:38px;margin:9px 0}
+ol.q li:before{content:counter(q);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:7px;background:var(--orange);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
 .post{background:var(--navy2);border:1px solid var(--line);border-radius:14px;margin:16px 0;overflow:hidden}
-.post.done{border-color:#2e7d5b}
+.post.done{border-color:var(--ok)}
 .phead{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border-bottom:1px solid var(--line)}
 .num{flex:0 0 34px;height:34px;border-radius:9px;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
 .ptitle{font-size:17px;font-weight:700;line-height:1.35;flex:1}
 .role{color:var(--mut);font-size:13px;margin-top:3px;font-weight:400}
 .pbody{padding:16px 18px}
-.hook{background:#0d1f33;border:1px dashed var(--orange);border-radius:10px;padding:13px;font-weight:700;font-size:16px;margin-bottom:14px}
-ul{margin:8px 0 8px 18px;padding:0}li{margin:5px 0}
+.hook{background:var(--deep);border:1px dashed var(--orange);border-radius:10px;padding:13px;font-weight:700;font-size:16px;margin-bottom:14px;line-height:1.4}
+.alt{color:var(--mut);font-size:13px;margin:-8px 0 14px;padding-left:4px}
+.blk{margin:16px 0 0}
+.blkt{color:var(--orange);font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+ul{margin:6px 0 6px 19px;padding:0}li{margin:5px 0}
 table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
-th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-th{background:#0d1f33;color:var(--orange);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
-.tag{display:inline-block;background:#0d1f33;border:1px solid var(--line);border-radius:20px;padding:3px 11px;font-size:12px;color:var(--cream);margin:3px 5px 3px 0}
-.cta{background:#0d1f33;border-radius:9px;padding:11px 13px;margin-top:12px;font-size:14px}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:var(--deep);color:var(--orange);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.tag{display:inline-block;background:var(--deep);border:1px solid var(--line);border-radius:20px;padding:3px 11px;font-size:12px;color:var(--cream);margin:3px 5px 3px 0}
+.cta{background:var(--deep);border-radius:9px;padding:11px 13px;margin-top:14px;font-size:14px}
 .cta b{color:var(--orange)}
 .acts{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--line);flex-wrap:wrap}
-button{font:inherit;font-size:14px;font-weight:700;border-radius:9px;padding:9px 15px;border:1px solid var(--line);background:#0d1f33;color:#fff;cursor:pointer}
-button.ok[data-on="1"]{background:#2e7d5b;border-color:#2e7d5b}
+button{font:inherit;font-size:14px;font-weight:700;border-radius:9px;padding:9px 15px;border:1px solid var(--line);background:var(--deep);color:#fff;cursor:pointer}
+button.ok[data-on="1"]{background:var(--ok);border-color:var(--ok)}
 button.no[data-on="1"]{background:#8a3b2e;border-color:#8a3b2e}
-.note{width:100%;margin-top:8px;background:#0d1f33;border:1px solid var(--line);border-radius:9px;color:#fff;padding:10px;font:inherit;font-size:14px;min-height:46px;resize:vertical}
-.bar{position:sticky;top:0;z-index:9;background:rgba(11,26,43,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:11px 0;margin-bottom:4px}
-.bar .wrap{padding:0 18px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.chip{font-size:13px;color:var(--mut)}
-.chip b{color:var(--orange)}
+.note{width:100%;margin-top:8px;background:var(--deep);border:1px solid var(--line);border-radius:9px;color:#fff;padding:10px;font:inherit;font-size:14px;min-height:46px;resize:vertical}
+.bar{position:sticky;top:0;z-index:9;background:rgba(11,26,43,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:11px 0}
+.bar .wrap{padding:0 18px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.chip{font-size:13px;color:var(--mut)}.chip b{color:var(--orange)}
 a.jump{color:var(--cream);text-decoration:none;font-size:13px;border:1px solid var(--line);border-radius:20px;padding:4px 10px}
-footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
-.warn{background:#3a2415;border:1px solid #7a4a1f;border-radius:10px;padding:12px 14px;font-size:14px;margin:14px 0}
-@media(max-width:600px){h1{font-size:22px}.big{font-size:17px}.ptitle{font-size:16px}}
+footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+footer a{color:var(--orange)}
+@media(max-width:600px){h1{font-size:22px}.big{font-size:17px}.ptitle{font-size:16px}.hook{font-size:15px}table{font-size:13px}th,td{padding:7px}}
 </style></head><body>
 
 <div class="bar"><div class="wrap">
   <span class="chip">Đã duyệt <b id="cnt">0</b>/5</span>
-  <a class="jump" href="#dinh-vi">Định vị</a>
-  <a class="jump" href="#bai1">1</a><a class="jump" href="#bai2">2</a>
-  <a class="jump" href="#bai3">3</a><a class="jump" href="#bai4">4</a><a class="jump" href="#bai5">5</a>
+  <a class="jump" href="#dinh-vi">Insight</a>
+  <a class="jump" href="#b1">1</a><a class="jump" href="#b2">2</a><a class="jump" href="#b3">3</a>
+  <a class="jump" href="#b4">4</a><a class="jump" href="#b5">5</a>
 </div></div>
 
 <div class="wrap">
 <header>
   <div class="eyebrow">Agent Boss Enterprise Launch</div>
-  <h1>Duyệt định vị &amp; 5 nội dung đầu tiên</h1>
-  <div class="meta">Người duyệt: <b>chị Thuỳ</b> · Tổng hợp: <b>Resolve</b> · Ngày tạo: <b>21/08/2026</b><br>
+  <h1>Duyệt insight &amp; tuyến 5 bài đầu tiên</h1>
+  <div class="meta">Cập nhật: <b>21/08/2026</b> · Người duyệt: <b>chị Thuỳ</b> · Tổng hợp: <b>Resolve</b><br>
   Sản phẩm: <b>Launch 15 — 79tr · Launch 30 — 109tr · Launch 50 — 139tr</b></div>
 </header>
 
-<h2 id="dinh-vi">Định vị chiến lược</h2>
-
+<h2 id="dinh-vi">Insight lõi</h2>
 <div class="card core">
-  <div class="lbl">Định vị trung tâm</div>
-  <div class="big">Giải pháp dành cho CEO <span style="color:var(--orange)">đã quyết định</span> đưa AI Agent vào doanh nghiệp, nhưng chưa có phương pháp để kéo cả đội ngũ cùng bắt đầu một cách có tổ chức.</div>
+  <div class="lbl">Khách hàng tự nói</div>
+  <div class="quote" style="font-size:17px">"Tôi đã nhìn thấy tiềm năng của AI Agent và muốn đưa vào toàn doanh nghiệp. Nhưng tôi chưa đủ kinh nghiệm để tự dẫn dắt đội ngũ, thiết kế cách triển khai và kết nối AI Agent vào vận hành. <b style="color:var(--orange);font-style:normal">Tôi cần một chuyên gia dẫn đường</b> để công ty bắt đầu đúng, làm được thật và có thể tiếp tục mở rộng."</div>
 </div>
 
 <div class="card">
-  <div class="lbl">Customer Insight</div>
-  <div class="quote">"Tôi đã nhìn thấy tiềm năng của AI Agent và muốn đưa nó vào doanh nghiệp. Nhưng nếu để từng nhân viên tự học, mỗi người sẽ hiểu một kiểu, dùng một cách và chỉ một số ít thực sự ứng dụng. Tôi cần một phương pháp có người dẫn dắt để CEO và đội ngũ cùng bắt đầu."</div>
-  <div class="lbl" style="margin-top:14px">Bản cô đọng cho đội truyền thông</div>
-  <div class="big">CEO không thiếu quyết tâm ứng dụng AI Agent. Điều họ thiếu là một phương pháp để kéo cả đội ngũ cùng bắt đầu.</div>
+  <div class="lbl">Đây không phải nhóm cần thuyết phục rằng AI quan trọng</div>
+  <p style="margin:0 0 4px">Họ cần được trả lời bốn câu hỏi:</p>
+  <ol class="q">
+    <li>Cả công ty nên bắt đầu từ đâu?</li>
+    <li>Làm sao để nhân viên cùng làm, không chỉ vài người?</li>
+    <li>Làm sao chuyển từ Agent cá nhân thành hệ thống phối hợp liên phòng ban?</li>
+    <li>Ai sẽ dẫn dắt doanh nghiệp qua giai đoạn đầu?</li>
+  </ol>
 </div>
 
 <div class="card"><div class="lbl">Key Message — câu khách cần nhớ</div>
   <div class="big" style="color:var(--orange)">14 NGÀY thống nhất tư duy, cùng đội ngũ thực hành AI Agent</div></div>
 
-<div class="card"><div class="lbl">Key Content — trục triển khai</div>
-  <div class="big">Từ quyết tâm của CEO đến hành động đồng bộ của đội ngũ.</div>
-  <p style="color:var(--cream);margin:10px 0 0">CEO đã sẵn sàng → Đội ngũ chưa cùng nhịp → Cần phương pháp triển khai có tổ chức → Enterprise Launch → 14 ngày cùng hiểu, cùng làm, cùng bắt đầu.</p></div>
+<h2>Tuyến 5 bài</h2>
+<p class="sub">Năm bài dẫn CEO đi qua một mạch nhận thức, kết lại ở mô hình vận hành <b style="color:var(--cream)">Con người + AI Agent</b>.</p>
 
-<div class="card"><div class="lbl">Nỗi đau trung tâm</div>
-  <p style="margin:0">Khoảng cách giữa <b>quyết tâm ứng dụng AI Agent của CEO</b> và <b>khả năng chuyển quyết tâm đó thành hành động đồng bộ của đội ngũ</b>.</p></div>
+<!-- BÀI 1 -->
+<div class="post" id="b1"><div class="phead"><div class="num">1</div><div><div class="ptitle">Muốn cho cả công ty làm cùng AI Agent, nên bắt đầu từ đâu?<div class="role">Nhận thức cần tạo: tôi muốn cả công ty làm AI Agent nhưng chưa biết bắt đầu thế nào</div></div></div></div>
+<div class="pbody">
+<div class="hook">CEO ĐÃ MUỐN ĐƯA AI AGENT VÀO CÔNG TY. NHƯNG CẢ ĐỘI NGŨ NÊN BẮT ĐẦU TỪ ĐÂU?</div>
 
-<div class="card"><div class="lbl">Bốn trụ giá trị</div>
-<table><tr><th>Thành phần</th><th>Giá trị khách nhận</th></tr>
-<tr><td>14 ngày</td><td>Lộ trình có giới hạn, đủ tập trung để bắt đầu ngay</td></tr>
-<tr><td>Thống nhất tư duy</td><td>CEO và đội ngũ cùng cách hiểu, tránh triển khai tự phát</td></tr>
-<tr><td>Cùng đội ngũ</td><td>AI Agent không còn là năng lực riêng của vài cá nhân</td></tr>
-<tr><td>Thực hành AI Agent</td><td>Không dừng ở nghe giảng; áp dụng vào công việc thật</td></tr></table></div>
+<div class="blk"><div class="blkt">Insight cần đánh trúng</div>
+<p style="margin:0 0 6px">CEO đã nghe về AI Agent, thậm chí đã thử và nhìn thấy tiềm năng. Nhưng khi chuyển từ <b>"tôi dùng"</b> sang <b>"cả công ty cùng làm"</b>, bài toán trở nên hoàn toàn khác:</p>
+<ul><li>Nên bắt đầu với phòng ban nào?</li><li>Nhân sự nào cần tham gia?</li><li>Mỗi vị trí nên xây Agent gì?</li>
+<li>Làm sao để người không giỏi công nghệ vẫn theo được?</li><li>Làm sao để việc học đi vào công việc thật?</li><li>Ai sẽ chịu trách nhiệm dẫn dắt?</li></ul></div>
 
-<div class="card core"><div class="lbl">Câu chốt — kim chỉ nam kiểm duyệt mọi bài</div>
-  <div class="big">Enterprise Launch <span style="color:var(--orange)">không thuyết phục</span> CEO ứng dụng AI Agent. Chương trình giúp CEO biến quyết tâm đã có thành một đợt khởi động đồng bộ cùng đội ngũ.</div></div>
+<div class="blk"><div class="blkt">Luận điểm chính</div>
+<div class="quote">Khó nhất không phải tạo ra một AI Agent. Khó nhất là giúp cả đội ngũ có cùng cách hiểu, cùng phương pháp và cùng bắt đầu.</div>
+<p style="margin:6px 0 4px">Nếu để nhân sự tự tìm hiểu:</p>
+<ul><li>Một vài người tiến rất nhanh</li><li>Phần lớn nhân sự chưa biết bắt đầu từ đâu</li><li>Mỗi người dùng một cách</li><li>CEO khó nhìn thấy hiệu quả chung</li></ul></div>
 
-<div class="warn"><b>Không dùng những thông điệp này</b> — khách đã biết AI rồi:
-<span class="tag">AI Agent là gì?</span><span class="tag">AI đang thay đổi thế giới</span><span class="tag">Không dùng AI sẽ bị bỏ lại</span><span class="tag">ChatGPT khác AI Agent ra sao</span><span class="tag">AI giúp tiết kiệm thời gian</span><span class="tag">14 ngày biến DN thành DN AI</span></div>
+<div class="blk"><div class="blkt">Cách chương trình giải quyết</div>
+<ul><li>CEO trực tiếp tham gia</li><li>Đội ngũ được thống nhất tư duy</li><li>Mỗi vị trí thực hành trên công việc thật</li>
+<li>Có chuyên gia dẫn dắt trong giai đoạn đầu</li><li>Tạo nền móng để tiếp tục triển khai sau chương trình</li></ul></div>
 
-<h2>5 nội dung đầu tiên</h2>
-<p style="color:var(--mut);margin-top:-6px">Không phải 5 bài bán hàng rời. Là một mạch: nhận ra vấn đề → thấy cách cũ chưa đủ → hiểu phương pháp mới → hình dung đội ngũ làm gì → đăng ký tư vấn.</p>
+<div class="cta"><b>Câu kết:</b> CEO không thiếu quyết tâm ứng dụng AI Agent. Điều doanh nghiệp cần là một phương pháp để kéo cả đội ngũ cùng bắt đầu.</div></div>
+<div class="acts"><button class="ok" data-id="1">✓ Duyệt</button><button class="no" data-id="1">✎ Cần sửa</button><textarea class="note" data-id="1" placeholder="Ghi chú…"></textarea></div></div>
 
-<div class="post" id="bai1"><div class="phead"><div class="num">1</div><div><div class="ptitle">CEO đã sẵn sàng, đội ngũ thì sao?<div class="role">Vai trò: công bố chương trình &amp; định vị đúng nhóm khách</div></div></div></div>
-<div class="pbody"><div class="hook">CEO ĐÃ SẴN SÀNG VỚI AI AGENT. LÀM THẾ NÀO ĐỂ CẢ ĐỘI NGŨ CÙNG BẮT ĐẦU?</div>
-<ul><li>CEO đã biết AI Agent và nhìn thấy tiềm năng</li>
-<li>Nhưng đưa vào doanh nghiệp không thể chỉ bằng cách gửi tài khoản hoặc bảo nhân viên tự học</li>
-<li>Đội ngũ cần một điểm xuất phát chung: cùng hiểu, cùng thực hành, cùng được dẫn dắt</li>
-<li>Giới thiệu Agent Boss Enterprise Launch</li></ul>
-<span class="tag">Ảnh công bố 4:5</span><span class="tag">Bài dài vừa phải</span>
-<div class="cta"><b>CTA:</b> Đặt lịch 30 phút tư vấn để tìm hiểu cách triển khai cho đội ngũ.</div></div>
-<div class="acts"><button class="ok" data-id="1">✓ Duyệt</button><button class="no" data-id="1">✎ Cần sửa</button><textarea class="note" data-id="1" placeholder="Ghi chú của chị…"></textarea></div></div>
+<!-- BÀI 2 -->
+<div class="post" id="b2"><div class="phead"><div class="num">2</div><div><div class="ptitle">AI cá nhân khác AI cho doanh nghiệp ở đâu?<div class="role">Nhận thức cần tạo: AI cá nhân hoàn toàn khác với năng lực AI của doanh nghiệp</div></div></div></div>
+<div class="pbody">
+<div class="hook">CEO TẠO ĐƯỢC MỘT AI AGENT KHÔNG CÓ NGHĨA DOANH NGHIỆP ĐÃ CÓ NĂNG LỰC AI</div>
+<div class="alt">Phương án tiêu đề khác: <i>"Từ một người biết dùng AI đến cả doanh nghiệp vận hành cùng AI Agent"</i></div>
 
-<div class="post" id="bai2"><div class="phead"><div class="num">2</div><div><div class="ptitle">Một vài người dùng AI ≠ doanh nghiệp ứng dụng AI<div class="role">Vai trò: giúp CEO tự nhận ra thực trạng · <b style="color:var(--orange)">bài chạy quảng cáo</b></div></div></div></div>
-<div class="pbody"><div class="hook">MỘT VÀI NGƯỜI BIẾT DÙNG AI KHÔNG TẠO NÊN MỘT DOANH NGHIỆP BIẾT DÙNG AI</div>
-<p style="margin:0 0 6px"><b>Dấu hiệu AI đang dùng tự phát:</b></p>
-<ul><li>Chỉ một số nhân sự chủ động dùng</li><li>Mỗi người chọn một công cụ, làm một cách</li>
-<li>Kết quả phụ thuộc năng lực cá nhân</li><li>Cách làm tốt không thành tài sản chung</li>
-<li>CEO không biết AI đã vào công việc nào</li><li>Phần lớn nhân viên vẫn giữ cách cũ</li></ul>
-<div class="quote">Giá trị không nằm ở việc doanh nghiệp có bao nhiêu tài khoản AI, mà ở việc đội ngũ có cùng biết cách đưa AI Agent vào công việc hay không.</div>
-<span class="tag">Carousel 5–6 ảnh</span><span class="tag">Infographic đối chiếu</span>
-<div class="cta"><b>CTA mềm:</b> Doanh nghiệp của anh/chị đang ở giai đoạn dùng AI cá nhân hay đã ứng dụng có tổ chức?</div></div>
-<div class="acts"><button class="ok" data-id="2">✓ Duyệt</button><button class="no" data-id="2">✎ Cần sửa</button><textarea class="note" data-id="2" placeholder="Ghi chú của chị…"></textarea></div></div>
+<div class="blk"><div class="blkt">Insight cần đánh trúng</div>
+<p style="margin:0">CEO đã thử AI hoặc AI Agent và thấy bản thân làm việc nhanh hơn. Nhưng khi đưa vào doanh nghiệp, giá trị <b>không nằm ở việc nhân rộng số tài khoản</b>, mà ở việc thay đổi cách con người phối hợp với AI Agent.</p></div>
 
-<div class="post" id="bai3"><div class="phead"><div class="num">3</div><div><div class="ptitle">Gửi nhân viên đi học AI chưa phải là triển khai AI<div class="role">Vai trò: phá niềm tin "mua khóa học là đủ" · <b style="color:var(--orange)">bài chạy quảng cáo</b></div></div></div></div>
-<div class="pbody"><div class="hook">GỬI NHÂN VIÊN ĐI HỌC AI CHƯA CÓ NGHĨA DOANH NGHIỆP ĐÃ BẮT ĐẦU TRIỂN KHAI AI</div>
-<p style="margin:0 0 6px">Một khóa đào tạo giúp nhân viên biết thêm công cụ, biết viết prompt, thấy nhiều ví dụ hay, hào hứng vài ngày. Nhưng doanh nghiệp chưa đổi nếu nhân sự chưa trả lời được:</p>
-<ul><li>Công việc nào của tôi có thể giao cho AI Agent?</li><li>Tôi cần cung cấp dữ liệu và hướng dẫn thế nào?</li>
-<li>Đầu ra đạt yêu cầu phải kiểm tra ra sao?</li><li>Sau chương trình, tôi làm khác đi ở bước nào?</li></ul>
-<table><tr><th>Học AI</th><th>Khởi động AI trong doanh nghiệp</th></tr>
-<tr><td>Biết thêm công cụ</td><td>Chọn công việc thật</td></tr>
-<tr><td>Xem ví dụ</td><td>Trực tiếp thực hành</td></tr>
-<tr><td>Mỗi người tự học</td><td>Cả đội ngũ cùng bắt đầu</td></tr>
-<tr><td>Kết thúc sau buổi học</td><td>Có nền tảng tiếp tục triển khai</td></tr></table>
-<div class="cta"><b>CTA:</b> Enterprise Launch được thiết kế để bán triển khai, không chỉ cung cấp nội dung học.</div></div>
-<div class="acts"><button class="ok" data-id="3">✓ Duyệt</button><button class="no" data-id="3">✎ Cần sửa</button><textarea class="note" data-id="3" placeholder="Ghi chú của chị…"></textarea></div></div>
+<div class="blk"><div class="blkt">So sánh cần làm rõ</div>
+<table><tr><th>AI cá nhân</th><th>AI Agent cho doanh nghiệp</th></tr>
+<tr><td>Giúp một người làm nhanh hơn</td><td>Tăng hiệu suất cả luồng công việc</td></tr>
+<tr><td>Dùng khi có nhu cầu</td><td>Gắn vào công việc thường xuyên</td></tr>
+<tr><td>Phụ thuộc vào người biết sử dụng</td><td>Có phương pháp chung cho đội ngũ</td></tr>
+<tr><td>Một người làm việc với AI</td><td>Con người và Agent cùng phối hợp</td></tr>
+<tr><td>Tối ưu từng đầu việc</td><td>Liên kết công việc giữa các phòng ban</td></tr>
+<tr><td>Hiệu quả nằm ở cá nhân</td><td>Năng lực được hình thành trong tổ chức</td></tr></table></div>
 
-<div class="post" id="bai4"><div class="phead"><div class="num">4</div><div><div class="ptitle">Đội ngũ sẽ thực hành những gì trong 14 ngày?<div class="role">Vai trò: cụ thể hóa — trả lời câu hỏi lớn nhất của CEO</div></div></div></div>
-<div class="pbody"><div class="hook">14 NGÀY THỰC HÀNH AI AGENT: MỖI VỊ TRÍ TRONG DOANH NGHIỆP SẼ BẮT ĐẦU TỪ ĐÂU?</div>
-<table><tr><th>Vị trí</th><th>Bắt đầu từ công việc thật</th></tr>
-<tr><td>Marketing</td><td>Nghiên cứu khách hàng, xây kế hoạch, sản xuất và kiểm tra nội dung</td></tr>
-<tr><td>Sales</td><td>Chuẩn bị thông tin khách, tổng hợp lịch sử trao đổi, theo dõi cơ hội</td></tr>
-<tr><td>HR</td><td>Sàng lọc hồ sơ, chuẩn hóa mô tả công việc, tổng hợp đánh giá</td></tr>
-<tr><td>Vận hành</td><td>Tổng hợp dữ liệu, theo dõi tiến độ, phát hiện vấn đề, báo cáo định kỳ</td></tr>
-<tr><td>Leader</td><td>Chuẩn bị họp, theo dõi công việc, tổng hợp báo cáo, hỗ trợ ra quyết định</td></tr>
-<tr><td>CEO</td><td>Tiếp nhận thông tin quản trị, phân tích tình hình, giao việc cho cả người lẫn Agent</td></tr></table>
-<div class="warn" style="margin:12px 0 0">⚠️ Ghi rõ trong bài: đây là <b>nhóm ví dụ để CEO hình dung</b>, không hứa toàn bộ Agent trên sẽ hoàn thiện trong 14 ngày.</div>
-<div class="quote">Cùng học một phương pháp, nhưng mỗi nhân sự thực hành trên công việc đúng với vị trí của mình.</div>
-<span class="tag">Carousel</span><span class="tag">Video ngắn anh Đạt giải thích</span>
-<div class="cta"><b>CTA:</b> Đăng ký tư vấn để xác định nhóm nhân sự và phạm vi thực hành phù hợp.</div></div>
-<div class="acts"><button class="ok" data-id="4">✓ Duyệt</button><button class="no" data-id="4">✎ Cần sửa</button><textarea class="note" data-id="4" placeholder="Ghi chú của chị…"></textarea></div></div>
+<div class="blk"><div class="blkt">Luận điểm chính</div>
+<div class="quote">AI cá nhân giúp một người tăng năng suất. AI cho doanh nghiệp phải giúp nhiều người và nhiều Agent phối hợp trên cùng một luồng công việc.</div></div>
 
-<div class="post" id="bai5"><div class="phead"><div class="num">5</div><div><div class="ptitle">Bên trong hành trình 14 ngày<div class="role">Vai trò: giải thích cơ chế &amp; tạo lý do đặt lịch tư vấn</div></div></div></div>
-<div class="pbody"><div class="hook">14 NGÀY ĐỂ BIẾN QUYẾT TÂM CỦA CEO THÀNH HÀNH ĐỘNG CỦA ĐỘI NGŨ</div>
-<table><tr><th>Giai đoạn</th><th>Diễn ra điều gì</th></tr>
-<tr><td><b>1. Cùng hiểu</b></td><td>CEO trực tiếp tham gia · đội ngũ thống nhất cách hiểu về AI Agent · nhận diện khác biệt giữa dùng AI cá nhân và ứng dụng vào công việc</td></tr>
-<tr><td><b>2. Cùng thực hành</b></td><td>Nhân sự chọn công việc thật theo vị trí · thực hành giao việc cho Agent · được hướng dẫn xử lý vướng mắc</td></tr>
-<tr><td><b>3. Cùng hoàn thiện</b></td><td>Xem lại kết quả · nhận phản hồi chuyên gia · xác định hướng tiếp tục phát triển</td></tr></table>
-<div class="quote">CEO không phải tự đào tạo AI cho nhân viên, nhưng cần trực tiếp tham gia để tạo ưu tiên chung và dẫn dắt sự thay đổi.</div>
-<span class="tag">Infographic lộ trình</span><span class="tag">Video motion</span>
-<div class="cta"><b>CTA trực tiếp:</b> Đặt lịch 30 phút tư vấn để xác định doanh nghiệp nên bắt đầu với bao nhiêu nhân sự, nhóm vị trí nào và gói triển khai phù hợp.</div></div>
-<div class="acts"><button class="ok" data-id="5">✓ Duyệt</button><button class="no" data-id="5">✎ Cần sửa</button><textarea class="note" data-id="5" placeholder="Ghi chú của chị…"></textarea></div></div>
+<div class="blk"><div class="blkt">Cách chương trình giải quyết — ba cấp độ</div>
+<ol class="q"><li>Cả đội ngũ cùng hiểu đúng</li><li>Mỗi nhân sự làm chủ AI Agent cho công việc của mình</li><li>Các Agent và vị trí được kết nối thành luồng phối hợp liên phòng ban</li></ol></div>
 
-<h2>Thứ tự triển khai</h2>
-<div class="card"><table><tr><th>#</th><th>Nội dung</th><th>Mục tiêu</th></tr>
-<tr><td>1</td><td>CEO đã sẵn sàng, đội ngũ thì sao?</td><td>Công bố &amp; định vị</td></tr>
-<tr><td>2</td><td>Một vài người dùng AI ≠ DN ứng dụng AI</td><td>Đánh thức vấn đề</td></tr>
-<tr><td>3</td><td>Gửi nhân viên đi học chưa phải triển khai</td><td>Thay đổi nhận thức</td></tr>
-<tr><td>4</td><td>Các vị trí sẽ thực hành gì?</td><td>Cụ thể hóa giá trị</td></tr>
-<tr><td>5</td><td>Hành trình 14 ngày diễn ra thế nào?</td><td>Giải thích &amp; chuyển đổi</td></tr></table>
-<p style="margin:12px 0 0;color:var(--cream)">Bài <b>2</b> và <b>3</b> là hai bài insight quan trọng nhất để chạy quảng cáo. Bài <b>1</b> và <b>5</b> phục vụ công bố và chuyển đổi. Bài <b>4</b> trả lời câu hỏi lớn nhất của CEO: <i>"cụ thể nhân viên công ty tôi sẽ làm được gì?"</i></p></div>
+<div class="cta"><b>Câu kết:</b> Đích đến không phải cả công ty đều biết hỏi AI. Đích đến là doanh nghiệp biết tổ chức lại công việc giữa Con người + AI Agent.</div></div>
+<div class="acts"><button class="ok" data-id="2">✓ Duyệt</button><button class="no" data-id="2">✎ Cần sửa</button><textarea class="note" data-id="2" placeholder="Ghi chú…"></textarea></div></div>
 
-<footer>Trang duyệt nội bộ · Agent Boss Enterprise Launch · <a href="https://enterprise.agentboss.vn/" style="color:var(--orange)">enterprise.agentboss.vn</a><br>
-Trạng thái duyệt và ghi chú lưu ngay trên máy chị, không gửi đi đâu.</footer>
+<!-- BÀI 3 -->
+<div class="post" id="b3"><div class="phead"><div class="num">3</div><div><div class="ptitle">Vì sao CEO cần chuyên gia dẫn dắt giai đoạn đầu?<div class="role">Nhận thức cần tạo: tôi cần chuyên gia dẫn dắt để tránh thử sai và triển khai rời rạc</div></div></div></div>
+<div class="pbody">
+<div class="hook">CEO CÓ THỂ TỰ HỌC AI AGENT. NHƯNG KHÔNG NÊN TỰ MÒ MẪM KHI TRIỂN KHAI CHO CẢ DOANH NGHIỆP</div>
+
+<div class="blk"><div class="blkt">Insight cần đánh trúng</div>
+<p style="margin:0 0 6px">CEO đã thử AI Agent, nhưng nhận ra trải nghiệm cá nhân chưa đủ để:</p>
+<ul><li>Đào tạo đội ngũ</li><li>Chọn đúng công việc để ứng dụng</li><li>Thiết kế Agent cho từng vị trí</li>
+<li>Xử lý sự khác biệt về năng lực của nhân viên</li><li>Kết nối Agent vào quy trình vận hành</li>
+<li>Đánh giá một Agent có thực sự tạo ra hiệu quả hay không</li></ul></div>
+
+<div class="blk"><div class="blkt">Những nỗi sợ cần xử lý</div>
+<ul><li>Nhân viên học xong nhưng không ứng dụng</li><li>Mỗi người làm một Agent riêng, không liên kết được</li>
+<li>Đầu tư nhiều công cụ nhưng hiệu suất không tăng</li><li>Nhân viên chống đối vì sợ AI thay thế</li>
+<li>Dữ liệu và cách sử dụng AI thiếu kiểm soát</li><li>Doanh nghiệp mất nhiều tháng thử sai mà vẫn không thành hệ thống</li></ul></div>
+
+<div class="blk"><div class="blkt">Luận điểm chính</div>
+<div class="quote">Thử sai với một Agent cá nhân có thể chấp nhận được. Nhưng để cả doanh nghiệp tự thử sai cùng lúc sẽ tạo ra chi phí, sự phân mảnh và tâm lý nghi ngờ trong đội ngũ.</div></div>
+
+<div class="blk"><div class="blkt">Vai trò của chuyên gia</div>
+<p style="margin:0 0 6px">Chuyên gia <b>không làm thay</b> doanh nghiệp, mà giúp:</p>
+<ul><li>CEO nhìn thấy bức tranh vận hành Human + Agent</li><li>Đội ngũ bắt đầu từ đúng công việc</li>
+<li>Nhân sự đi qua lần thực hành thành công đầu tiên</li><li>Tránh những lỗi phổ biến khi tự triển khai</li>
+<li>Tạo phương pháp để doanh nghiệp tiếp tục phát triển sau chương trình</li></ul></div>
+
+<div class="cta"><b>Câu kết:</b> CEO vẫn là người dẫn dắt sự thay đổi. Chuyên gia cung cấp bản đồ, phương pháp và sự đồng hành để doanh nghiệp không phải tự dò đường.</div></div>
+<div class="acts"><button class="ok" data-id="3">✓ Duyệt</button><button class="no" data-id="3">✎ Cần sửa</button><textarea class="note" data-id="3" placeholder="Ghi chú…"></textarea></div></div>
+
+<!-- BÀI 4 -->
+<div class="post" id="b4"><div class="phead"><div class="num">4</div><div><div class="ptitle">Một Agent giúp một người. Một luồng Human + Agent giúp cả hệ thống<div class="role">Nhận thức cần tạo: đích đến là hệ thống Human + Agent phối hợp liên phòng ban</div></div></div></div>
+<div class="pbody">
+<div class="hook">MỘT AI AGENT CÓ THỂ GIÚP MỘT NHÂN VIÊN. NHƯNG DOANH NGHIỆP CHỈ THỰC SỰ THAY ĐỔI KHI CÁC AGENT ĐƯỢC KẾT NỐI</div>
+
+<div class="blk"><div class="blkt">Insight cần đánh trúng</div>
+<p style="margin:0 0 6px">CEO không chỉ muốn từng nhân viên làm nhanh hơn. CEO muốn:</p>
+<ul><li>Công việc giữa các phòng ban trôi chảy hơn</li><li>Giảm thời gian chờ và bàn giao</li>
+<li>Giảm việc nhập lại, hỏi lại, tổng hợp lại</li><li>Giảm sai sót do thông tin bị đứt đoạn</li>
+<li>Tăng quy mô mà không phải tăng tương ứng nhân sự</li></ul></div>
+
+<div class="blk"><div class="blkt">Ví dụ một luồng liên phòng ban</div>
+<table><tr><th>Vị trí</th><th>Agent làm gì trong luồng</th></tr>
+<tr><td>Marketing</td><td>Tổng hợp và phân loại khách hàng tiềm năng</td></tr>
+<tr><td>Sales</td><td>Nhận thông tin, chuẩn bị phương án tiếp cận, cập nhật trạng thái</td></tr>
+<tr><td>Vận hành</td><td>Tiếp nhận yêu cầu đã xác nhận và tạo danh sách công việc</td></tr>
+<tr><td>Tài chính</td><td>Tổng hợp dữ liệu để theo dõi doanh thu, công nợ và báo cáo</td></tr>
+<tr><td>CEO</td><td>Nhận báo cáo tóm tắt toàn bộ luồng thay vì chờ từng phòng ban gửi riêng</td></tr></table></div>
+
+<div class="blk"><div class="blkt">Luận điểm chính</div>
+<div class="quote">Nếu mỗi nhân sự chỉ tối ưu phần việc của riêng mình, doanh nghiệp có nhiều "ốc đảo hiệu suất". Muốn tăng năng suất toàn hệ thống, các vị trí và Agent phải được kết nối trên cùng một luồng công việc.</div></div>
+
+<div class="blk"><div class="blkt">Lý do cần bắt đầu ngay</div>
+<p style="margin:0 0 6px">Nếu tiếp tục để nhân sự tự phát:</p>
+<ul><li>Mỗi người sẽ xây một cách</li><li>Mỗi phòng ban sử dụng công cụ khác nhau</li>
+<li>Dữ liệu và quy trình ngày càng phân mảnh</li><li>Khi muốn kết nối, doanh nghiệp phải làm lại từ đầu</li></ul></div>
+
+<div class="cta"><b>Câu kết:</b> Doanh nghiệp nên bắt đầu sớm không phải để chạy theo AI, mà để ngay từ đầu hình thành đúng cách phối hợp giữa Con người + AI Agent.</div></div>
+<div class="acts"><button class="ok" data-id="4">✓ Duyệt</button><button class="no" data-id="4">✎ Cần sửa</button><textarea class="note" data-id="4" placeholder="Ghi chú…"></textarea></div></div>
+
+<!-- BÀI 5 -->
+<div class="post" id="b5"><div class="phead"><div class="num">5</div><div><div class="ptitle">Sau Enterprise Launch, doanh nghiệp hình thành năng lực gì?<div class="role">Nhận thức cần tạo: chương trình tạo ra năng lực gì cho CEO, đội ngũ và doanh nghiệp · <b style="color:var(--orange)">bài chuyển đổi</b></div></div></div></div>
+<div class="pbody">
+<div class="hook">SAU 14 NGÀY, DOANH NGHIỆP KHÔNG CHỈ CÓ THÊM NHỮNG NHÂN VIÊN BIẾT DÙNG AI</div>
+
+<div class="blk"><div class="blkt">Headline trên visual</div>
+<div class="card core" style="margin:6px 0"><div class="big">MỖI NHÂN SỰ LÀM CHỦ MỘT AI AGENT<br>CẢ DOANH NGHIỆP VẬN HÀNH THEO MÔ HÌNH HUMAN + AGENT</div></div></div>
+
+<div class="blk"><div class="blkt">Kết quả với CEO</div>
+<ul><li>Có năng lực dẫn dắt doanh nghiệp bước vào kỷ nguyên AI</li><li>Hiểu cách phân chia công việc giữa con người và Agent</li>
+<li>Biết nhận diện những quy trình nên ưu tiên thiết kế lại</li><li>Có phương pháp tiếp tục triển khai và mở rộng</li>
+<li>Bắt đầu hình thành mô hình vận hành Human + Agent</li></ul></div>
+
+<div class="blk"><div class="blkt">Kết quả với đội ngũ</div>
+<ul><li>Từ biết dùng AI sang biết ứng dụng AI Agent</li><li>Làm chủ Agent phục vụ chính công việc của mình</li>
+<li>Biết giao việc, cung cấp dữ liệu và kiểm soát đầu ra</li><li>Biết phối hợp với đồng nghiệp và Agent xuyên phòng ban</li>
+<li>Có khả năng tiếp tục hoàn thiện Agent sau chương trình</li></ul></div>
+
+<div class="blk"><div class="blkt">Kết quả với doanh nghiệp</div>
+<ul><li>Có điểm xuất phát chung về AI Agent</li><li>Hình thành những Agent đầu tiên theo từng vị trí</li>
+<li>Bắt đầu xây dựng luồng công việc tự động liên phòng ban</li><li>Tăng năng suất toàn hệ thống</li>
+<li>Giảm thao tác thủ công, thời gian chờ và chi phí vận hành</li><li>Tạo nền tảng để mở rộng quy mô hiệu quả hơn</li></ul></div>
+
+<div class="blk"><div class="blkt">Định vị sản phẩm</div>
+<div class="quote">Agent Boss Enterprise Launch không phải khóa học AI đại trà. Đây là chương trình khởi động giúp CEO và đội ngũ đặt nền móng cho mô hình vận hành Con người + AI Agent.</div></div>
+
+<div class="cta"><b>CTA:</b> 14 NGÀY thống nhất tư duy, cùng đội ngũ thực hành AI Agent.<br>Đặt lịch 30 phút tư vấn để xác định phạm vi triển khai phù hợp cho doanh nghiệp.</div></div>
+<div class="acts"><button class="ok" data-id="5">✓ Duyệt</button><button class="no" data-id="5">✎ Cần sửa</button><textarea class="note" data-id="5" placeholder="Ghi chú…"></textarea></div></div>
+
+<h2>Logic của toàn tuyến</h2>
+<div class="card"><table><tr><th>Bài</th><th>Nhận thức cần tạo</th></tr>
+<tr><td><b>1</b></td><td>Tôi muốn cả công ty làm AI Agent nhưng chưa biết bắt đầu thế nào</td></tr>
+<tr><td><b>2</b></td><td>AI cá nhân hoàn toàn khác với năng lực AI của doanh nghiệp</td></tr>
+<tr><td><b>3</b></td><td>Tôi cần chuyên gia dẫn dắt để tránh thử sai và triển khai rời rạc</td></tr>
+<tr><td><b>4</b></td><td>Đích đến là hệ thống Human + Agent phối hợp liên phòng ban</td></tr>
+<tr><td><b>5</b></td><td>Enterprise Launch tạo ra năng lực gì cho CEO, đội ngũ và doanh nghiệp</td></tr></table></div>
+
+<div class="card core"><div class="lbl">Cả tuyến dẫn đến một kết luận duy nhất</div>
+<div class="big">CEO đã nhìn thấy tiềm năng của AI Agent. Agent Boss Enterprise Launch giúp CEO biến tiềm năng đó thành <span style="color:var(--orange)">năng lực của đội ngũ</span> và đặt nền móng cho mô hình vận hành <span style="color:var(--orange)">Human + Agent</span> trong toàn doanh nghiệp.</div></div>
+
+<footer>Trang duyệt nội dung · Agent Boss Enterprise Launch · <a href="https://enterprise.agentboss.vn/">enterprise.agentboss.vn</a><br>
+Trạng thái duyệt và ghi chú lưu trên trình duyệt của từng người, không gửi đi đâu.</footer>
 </div>
 
 <script>
-const K='el-duyet-v1';
+const K='el-duyet-v2';
 const S=JSON.parse(localStorage.getItem(K)||'{}');
 function paint(){
   let n=0;
   document.querySelectorAll('button.ok').forEach(b=>{
-    const id=b.dataset.id, on=S[id]&&S[id].st==='ok';
+    const id=b.dataset.id,on=S[id]&&S[id].st==='ok';
     b.dataset.on=on?'1':'0'; if(on)n++;
     b.closest('.post').classList.toggle('done',on);
   });
-  document.querySelectorAll('button.no').forEach(b=>{
-    b.dataset.on=(S[b.dataset.id]&&S[b.dataset.id].st==='no')?'1':'0';
-  });
-  document.querySelectorAll('textarea.note').forEach(t=>{
-    if(S[t.dataset.id]&&S[t.dataset.id].note!==undefined)t.value=S[t.dataset.id].note;
-  });
+  document.querySelectorAll('button.no').forEach(b=>{b.dataset.on=(S[b.dataset.id]&&S[b.dataset.id].st==='no')?'1':'0';});
+  document.querySelectorAll('textarea.note').forEach(t=>{if(S[t.dataset.id]&&S[t.dataset.id].note!==undefined)t.value=S[t.dataset.id].note;});
   document.getElementById('cnt').textContent=n;
 }
-function set(id,st){ S[id]=Object.assign({},S[id],{st:(S[id]&&S[id].st===st)?null:st}); localStorage.setItem(K,JSON.stringify(S)); paint(); }
+function set(id,st){S[id]=Object.assign({},S[id],{st:(S[id]&&S[id].st===st)?null:st});localStorage.setItem(K,JSON.stringify(S));paint();}
 document.querySelectorAll('button.ok').forEach(b=>b.onclick=()=>set(b.dataset.id,'ok'));
 document.querySelectorAll('button.no').forEach(b=>b.onclick=()=>set(b.dataset.id,'no'));
-document.querySelectorAll('textarea.note').forEach(t=>t.oninput=()=>{
-  S[t.dataset.id]=Object.assign({},S[t.dataset.id],{note:t.value});
-  localStorage.setItem(K,JSON.stringify(S));
-});
+document.querySelectorAll('textarea.note').forEach(t=>t.oninput=()=>{S[t.dataset.id]=Object.assign({},S[t.dataset.id],{note:t.value});localStorage.setItem(K,JSON.stringify(S));});
 paint();
 </script></body></html>
